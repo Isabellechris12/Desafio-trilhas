@@ -1,0 +1,262 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --azul: #4f64d9;
+  --azul-escuro: #3a4cb8;
+  --texto: #263238;
+  --texto-claro: #6b7280;
+  --borda: #d1d5db;
+  --erro: #e03b14;
+  --sucesso: #16a34a;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: var(--texto);
+  background: #f3f4f8;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* ---------- Card principal ---------- */
+.card {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.painel-form {
+  flex: 1.4;
+  padding: 48px 56px;
+}
+
+.painel-azul {
+  flex: 1;
+  background: var(--azul);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 48px 32px;
+}
+
+.ilustracao {
+  width: 100%;
+  max-width: 380px;
+}
+
+.logo-img {
+  width: 200px;
+}
+
+/* ---------- Textos ---------- */
+h1 {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.subtitulo {
+  color: var(--texto-claro);
+  font-size: 15px;
+  margin-bottom: 32px;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+/* ---------- Campos ---------- */
+.linha {
+  display: flex;
+  gap: 16px;
+}
+
+.linha .campo {
+  flex: 1;
+  min-width: 0;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--texto);
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+  color: #9ca3af;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px rgba(79, 100, 217, 0.15);
+}
+
+/* Campo com erro */
+.campo.invalido input {
+  border-color: var(--erro);
+}
+
+.campo.invalido input:focus {
+  box-shadow: 0 0 0 3px rgba(224, 59, 20, 0.15);
+}
+
+.erro {
+  color: var(--erro);
+  font-size: 12px;
+  margin-top: 4px;
+  min-height: 0;
+}
+
+/* ---------- Termos ---------- */
+.termos {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--texto-claro);
+  margin: 8px 0 28px;
+  cursor: pointer;
+}
+
+.termos input {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  accent-color: var(--azul);
+  flex-shrink: 0;
+}
+
+.termos a {
+  color: var(--azul);
+}
+
+/* ---------- Botões ---------- */
+.botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  height: 46px;
+  padding: 0 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-contorno {
+  background: #fff;
+  color: var(--azul);
+  border: 1px solid var(--azul);
+}
+
+.btn-contorno:hover {
+  background: rgba(79, 100, 217, 0.08);
+}
+
+.btn-cheio {
+  background: var(--azul);
+  color: #fff;
+  border: 1px solid var(--azul);
+}
+
+.btn-cheio:hover {
+  background: var(--azul-escuro);
+}
+
+.sucesso {
+  color: var(--sucesso);
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 16px;
+  text-align: right;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+  .card {
+    flex-direction: column-reverse;
+  }
+
+  .painel-azul {
+    padding: 32px 24px;
+  }
+
+  .ilustracao {
+    max-width: 240px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 0;
+  }
+
+  .card {
+    border-radius: 0;
+  }
+
+  .painel-form {
+    padding: 32px 20px;
+  }
+
+  .linha {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .botoes {
+    flex-direction: column-reverse;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
